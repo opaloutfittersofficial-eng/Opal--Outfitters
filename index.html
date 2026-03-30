@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPAL OUTFITTER | Luxury Footwear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-green: #0a1f15;
+            --forest-green: #1a3c2b;
+            --emerald: #2d5a45;
+            --gold: #d4af37;
+            --gold-light: #f4d03f;
+            --gold-dark: #b8860b;
+            --cream: #f5f5dc;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, var(--dark-green) 0%, var(--forest-green) 50%, var(--emerald) 100%);
+            color: var(--gold);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Header */
+        header {
+            background: rgba(10, 31, 21, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark-green);
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Navigation */
+        .nav-icons {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-icon {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+        }
+
+        .nav-icon:hover {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px var(--gold));
+        }
+
+        .nav-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .nav-icon:hover svg {
+            fill: var(--gold-light);
+        }
+
+        /* Fashion Dropdown */
+        .fashion-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: rgba(10, 31, 21, 0.98);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 1rem;
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .fashion-container:hover .fashion-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .fashion-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.8rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .fashion-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: translateX(10px);
+        }
+
+        .fashion-item svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            padding: 2rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--cream);
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Product Grid */
+        .products-section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            padding: 2rem 0;
+        }
+
+        .product-card {
+            background: rgba(26, 60, 43, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            animation: fadeIn 0.8s ease-out backwards;
+            position: relative;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--gold-light);
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .product-price::before {
+            content: 'PKR ';
+            font-size: 1rem;
+            color: var(--cream);
+        }
+
+        .view-details {
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-green);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .view-details:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Product Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--dark-green), var(--forest-green));
+            max-width: 1000px;
+            margin: 2rem auto;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            position: relative;
+            animation: slideIn 0.5s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--dark-green);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+            background: var(--gold-light);
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .modal-image {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid var(--gold);
+        }
+
+        .modal-info h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--gold-light);
+        }
+
+        .modal-price {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-description {
+            color: var(--cream);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--cream);
+        }
+
+        .features-list li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+        }
+
+        .order-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-green);
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Order Form Modal */
+        .order-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .order-form-container {
+            background: linear-gradient(135deg, var(--dark-green), var(--forest-green));
+            max-width: 500px;
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+            animation: float 0.5s ease;
+        }
+
+        .order-form-container h2 {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--gold-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--gold);
+            background: rgba(10, 31, 21, 0.8);
+            color: var(--cream);
+            border-radius: 8px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold-light);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-order {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--dark-green);
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 31, 21, 0.95);
+            border-top: 2px solid var(--gold);
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--gold);
+        }
+
+        .footer-text {
+            color: var(--cream);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .social-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover svg {
+            fill: var(--dark-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-icons {
+                gap: 1rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--gold);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--forest-green), var(--emerald));
+            border: 2px solid var(--gold);
+            padding: 2rem 3rem;
+            border-radius: 15px;
+            text-align: center;
+            z-index: 4000;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .success-message h3 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .success-message p {
+            color: var(--cream);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">O</div>
+                <div class="logo-text">OPAL OUTFITTER</div>
+            </div>
+            
+            <nav class="nav-icons">
+                <!-- Home Icon -->
+                <div class="nav-icon" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Home">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                    </svg>
+                </div>
+
+                <!-- Search Icon -->
+                <div class="nav-icon" onclick="alert('Search feature coming soon!')" title="Search">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </div>
+
+                <!-- Contact Icon (Email) -->
+                <div class="nav-icon" onclick="window.open('https://mail.google.com/mail/?view=cm&fs=1&to=03483351028@example.com', '_blank')" title="Contact Us">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </div>
+
+                <!-- Fashion Icon with Dropdown -->
+                <div class="nav-icon fashion-container" title="Fashion Categories">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2l-5.5 9h11z M17.5 9l-5.5 9 5.5-9z M6.5 9h11l-5.5-9-5.5 9z M12 11l-5.5 9h11l-5.5-9z"/>
+                    </svg>
+                    <div class="fashion-menu">
+                        <div class="fashion-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                            <span>Dressing</span>
+                        </div>
+                        <div class="fashion-item">
+                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+                            <span>Shoes</span>
+                        </div>
+                        <div class="fashion-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <span>Accessories</span>
+                        </div>
+                        <div class="fashion-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                            <span>Men's Collection</span>
+                        </div>
+                        <div class="fashion-item">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                            <span>Women's Collection</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero">
+            <h1>Step Into Luxury</h1>
+            <p>Discover our exclusive collection of premium footwear, crafted for those who appreciate elegance and sophistication.</p>
+        </section>
+
+        <section class="products-section">
+            <h2 class="section-title">Our Collection</h2>
+            
+            <div class="products-grid">
+                <!-- Product 1: Chunky Loafer -->
+                <div class="product-card" onclick="openProductModal('chunky-loafer')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/xcdn.next.co.uk/4d0d2fb60dbbbe1b2b717c0c2d486d9ea72fafb7.jpg" alt="Chunky Loafer" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Chunky Loafer</h3>
+                        <p class="product-price">6,000</p>
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Samba Shoes -->
+                <div class="product-card" onclick="openProductModal('samba')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/assets.adidas.com/8c5d5c1fa0c54900de64186ea5632d490c9ed449.jpg" alt="Samba Shoes" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Samba Shoes</h3>
+                        <p class="product-price">10,000</p>
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Product 3: Formal Shoes -->
+                <div class="product-card" onclick="openProductModal('formal1')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/baccabucci.com/cf6ff61083913b817ba490b5ae014b7379d1128a.jpg" alt="Formal Shoes" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Classic Formal Shoes</h3>
+                        <p class="product-price">5,500</p>
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Another Formal Shoes -->
+                <div class="product-card" onclick="openProductModal('formal2')">
+                    <img src="https://kimi-web-img.moonshot.cn/img/themoderngroom.com/e69a5c0b429ffab55be2d5a09968887e8a9385b5.jpg" alt="Premium Formal Shoes" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Premium Formal Shoes</h3>
+                        <p class="product-price">6,000</p>
+                        <button class="view-details">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal" onclick="closeProductModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="" class="modal-image">
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <p class="modal-price" id="modalPrice"></p>
+                    <p class="modal-description" id="modalDescription"></p>
+                    <ul class="features-list" id="modalFeatures"></ul>
+                    <button class="order-btn" onclick="openOrderForm()">Order Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Form Modal -->
+    <div id="orderModal" class="order-modal" onclick="closeOrderModal(event)">
+        <div class="order-form-container" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeOrderModal()" style="top: 10px; right: 10px;">&times;</button>
+            <h2>Complete Your Order</h2>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>Product</label>
+                    <input type="text" id="orderProduct" readonly style="background: rgba(212, 175, 55, 0.1);">
+                </div>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="customerName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="customerPhone" required placeholder="03XX-XXXXXXX" pattern="[0-9]{11}">
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="customerEmail" required placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Complete Address *</label>
+                    <textarea id="customerAddress" rows="3" required placeholder="House #, Street, Area, City"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Size</label>
+                    <input type="text" id="shoeSize" placeholder="e.g., 42, 43, 44">
+                </div>
+                <div class="form-group">
+                    <label>Special Instructions</label>
+                    <textarea id="specialInstructions" rows="2" placeholder="Any special requests..."></textarea>
+                </div>
+                <button type="submit" class="submit-order">Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message">
+        <h3>✦ Order Submitted Successfully ✦</h3>
+        <p>Thank you for your order! We will contact you shortly.</p>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/923483351028" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">OPAL OUTFITTER</div>
+            <p class="footer-text">Luxury Footwear for the Discerning Gentleman</p>
+            <p style="color: var(--gold); font-size: 0.9rem; margin-bottom: 1rem;">
+                Contact: 0348-3351028 | opaloutfitter@example.com
+            </p>
+            <div class="social-links">
+                <div class="social-icon" onclick="window.open('https://facebook.com', '_blank')">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </div>
+                <div class="social-icon" onclick="window.open('https://instagram.com', '_blank')">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </div>
+                <div class="social-icon" onclick="window.open('https://wa.me/923483351028', '_blank')">
+                    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                </div>
+            </div>
+            <p style="margin-top: 2rem; color: var(--cream); opacity: 0.6; font-size: 0.8rem;">
+                © 2026 OPAL OUTFITTER. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Product Data
+        const products = {
+            'chunky-loafer': {
+                name: 'Chunky Loafer',
+                price: 'PKR 6,000',
+                rawPrice: '6000',
+                image: 'https://kimi-web-img.moonshot.cn/img/xcdn.next.co.uk/4d0d2fb60dbbbe1b2b717c0c2d486d9ea72fafb7.jpg',
+                description: 'Make a bold statement with our Chunky Loafer. Featuring a robust platform sole and premium patent leather finish, these loafers combine classic sophistication with modern edge. Perfect for both casual outings and semi-formal events.',
+                features: [
+                    'Premium patent leather upper',
+                    'Chunky platform rubber sole',
+                    'Cushioned insole for all-day comfort',
+                    'Slip-on design with penny strap detail',
+                    'Available in sizes 40-45'
+                ]
+            },
+            'samba': {
+                name: 'Samba Shoes',
+                price: 'PKR 10,000',
+                rawPrice: '10000',
+                image: 'https://kimi-web-img.moonshot.cn/img/assets.adidas.com/8c5d5c1fa0c54900de64186ea5632d490c9ed449.jpg',
+                description: 'The iconic Samba Shoes - a timeless classic that never goes out of style. Originally designed for indoor football, these sneakers have become a streetwear staple. Featuring the signature 3-stripes and gum rubber outsole for superior traction.',
+                features: [
+                    'Genuine leather and suede upper',
+                    'Iconic 3-stripes branding',
+                    'Gum rubber outsole',
+                    'Gold foil "Samba" lettering',
+                    'Leather lining for premium comfort',
+                    'Available in sizes 40-46'
+                ]
+            },
+            'formal1': {
+                name: 'Classic Formal Shoes',
+                price: 'PKR 5,500',
+                rawPrice: '5500',
+                image: 'https://kimi-web-img.moonshot.cn/img/baccabucci.com/cf6ff61083913b817ba490b5ae014b7379d1128a.jpg',
+                description: 'Elevate your professional wardrobe with our Classic Formal Shoes. Crafted from genuine grain-milled leather, these lace-ups feature a sleek silhouette that pairs perfectly with business attire. The perfect choice for office wear and formal occasions.',
+                features: [
+                    '100% genuine grain-milled leather',
+                    'Classic lace-up closure',
+                    'Leather lining and cushioned footbed',
+                    'Durable rubber outsole',
+                    'Elegant stitch detailing',
+                    'Available in sizes 39-44'
+                ]
+            },
+            'formal2': {
+                name: 'Premium Formal Shoes',
+                price: 'PKR 6,000',
+                rawPrice: '6000',
+                image: 'https://kimi-web-img.moonshot.cn/img/themoderngroom.com/e69a5c0b429ffab55be2d5a09968887e8a9385b5.jpg',
+                description: 'Our Premium Formal Shoes represent the pinnacle of craftsmanship. Featuring a sophisticated cap-toe design and premium leather construction, these shoes are designed for the modern gentleman who demands excellence in every step.',
+                features: [
+                    'Premium full-grain leather',
+                    'Classic cap-toe design',
+                    'Leather sole with rubber heel',
+                    'Hand-stitched detailing',
+                    'Cushioned leather insole',
+                    'Available in sizes 40-45'
+                ]
+            }
+        };
+
+        let currentProduct = null;
+
+        // Open Product Modal
+        function openProductModal(productId) {
+            currentProduct = products[productId];
+            document.getElementById('modalImage').src = currentProduct.image;
+            document.getElementById('modalImage').alt = currentProduct.name;
+            document.getElementById('modalTitle').textContent = currentProduct.name;
+            document.getElementById('modalPrice').textContent = currentProduct.price;
+            document.getElementById('modalDescription').textContent = currentProduct.description;
+            
+            const featuresList = document.getElementById('modalFeatures');
+            featuresList.innerHTML = '';
+            currentProduct.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+            
+            document.getElementById('productModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Product Modal
+        function closeProductModal(event) {
+            if (!event || event.target.id === 'productModal' || event.target.className === 'close-btn') {
+                document.getElementById('productModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Open Order Form
+        function openOrderForm() {
+            document.getElementById('orderProduct').value = currentProduct.name + ' - ' + currentProduct.price;
+            document.getElementById('productModal').style.display = 'none';
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        // Close Order Modal
+        function closeOrderModal(event) {
+            if (!event || event.target.id === 'orderModal' || event.target.className === 'close-btn') {
+                document.getElementById('orderModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Submit Order
+        function submitOrder(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const email = document.getElementById('customerEmail').value;
+            const address = document.getElementById('customerAddress').value;
+            const size = document.getElementById('shoeSize').value;
+            const instructions = document.getElementById('specialInstructions').value;
+            const product = document.getElementById('orderProduct').value;
+            
+            // Create email body
+            const subject = `New Order - ${product}`;
+            const body = `
+NEW ORDER FROM OPAL OUTFITTER WEBSITE
+
+Product: ${product}
+Customer Name: ${name}
+Phone: ${phone}
+Email: ${email}
+Address: ${address}
+Size: ${size}
+Special Instructions: ${instructions}
+
+Order Date: ${new Date().toLocaleString()}
+            `;
+            
+            // Open Gmail compose
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=03483351028@example.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(gmailUrl, '_blank');
+            
+            // Show success message
+            document.getElementById('orderModal').style.display = 'none';
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 3000);
+            
+            // Reset form
+            document.getElementById('orderForm').reset();
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeOrderModal();
+            }
+        });
+    </script>
+
+</body>
+</html>
